@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.aetherstudio.twa'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.aetherstudio.twa'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+
+        manifestPlaceholders = [
+            hostName: 'ais-dev-p7biqptiibyqz4yiwhty3n-680214458080.europe-west3.run.app',
+            defaultUrl: 'https://ais-dev-p7biqptiibyqz4yiwhty3n-680214458080.europe-west3.run.app',
+            launcherName: 'Aether AI Studio'
+        ]
+    }
+
+    signingConfigs {
+        release {
+            if (file('release-keystore.jks').exists()) {
+                storeFile file('release-keystore.jks')
+                storePassword 'android'
+                keyAlias 'aetherstudio'
+                keyPassword 'android'
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (file('release-keystore.jks').exists()) {
+                signingConfig signingConfigs.release
+            }
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+    implementation 'androidx.browser:browser:1.8.0'
+}
